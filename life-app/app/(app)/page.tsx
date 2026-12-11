@@ -279,6 +279,42 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Related initiative: The LOY Tribe (proposal) */}
+      <section className={`${isCompactMode ? 'py-8 sm:py-12' : 'py-12 sm:py-16'} bg-background`} aria-labelledby="loy-tribe-heading">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Card className="bg-card">
+            <CardHeader>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                Related initiative · In planning
+              </p>
+              <CardTitle id="loy-tribe-heading" className="text-2xl sm:text-3xl">
+                Introducing The LOY Tribe
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <p className="text-muted-foreground leading-relaxed">
+                The LOY Tribe is a proposed voluntary community inspired by biblical principles of
+                goodwill, stewardship, willing contribution, and the recognition of different gifts.
+                Its developing vision connects technology, education, creativity, and opportunities
+                for service while respecting individual independence.
+              </p>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Inspired expression is not substitution: the community is not a modern Tabernacle,
+                the Kingdom of God, or a replacement for Scripture or the body of Christ.
+                Participation and commercial membership are not prerequisites for spiritual fellowship.
+                LIFE remains dedicated to biblical discussion, theological exploration, and spiritual growth.
+              </p>
+              <Button asChild variant="outline">
+                <a href="https://experimental.lambofyeshu.life/projects#loy-tribe">
+                  Read the proposed vision
+                  <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
+                </a>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
       {/* New Videos Section */}
       <section className={`${isCompactMode ? 'py-8 sm:py-16' : 'py-12 sm:py-20'} bg-background`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
