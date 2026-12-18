@@ -4,13 +4,16 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:prod": "set DISABLE_ESLINT_PLUGIN=true && set NODE_ENV=production && set SKIP_TYPE_CHECK=true && next build",
-    "build:force": "set DISABLE_ESLINT_PLUGIN=true && set NODE_ENV=production && set FORCE_BUILD=true && set SKIP_TYPE_CHECK=true && next build",
+    "build": "pnpm run check && next build",
+    "build:prod": "pnpm run build",
+    "build:force": "pnpm run build",
     "start": "next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
-    "typegen": "sanity schema extract && sanity schema generate"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typegen": "sanity schema extract && sanity typegen generate",
+    "typecheck": "next typegen && tsc --noEmit --incremental false",
+    "check": "pnpm run lint && pnpm run typecheck",
+    "test:regression": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@clerk/agent-toolkit": "^0.1.11",
@@ -88,5 +91,6 @@
     "stylelint-config-standard": "^39.0.0",
     "tailwindcss": "^3.4.0",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@10.12.4"
 }
